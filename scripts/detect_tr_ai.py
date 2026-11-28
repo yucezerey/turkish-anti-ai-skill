@@ -48,9 +48,12 @@ def strip_markdown(text: str) -> tuple:
 TIER1_PATTERNS = [
     (r"\byadsınamaz\b|\binkar\s+edilemez\b", "Tier-1 Klişe: 'yadsınamaz / inkar edilemez' (undeniable calque)"),
     (r"\b[aâ]deta\b", "Tier-1 Klişe: 'âdeta / adeta' (aşırı benzetme zarfı)"),
-    (r"\bderinlemesine\s+(?:inmek|incelemek|bakmak|ele\s+almak|analiz)\b|\bmercek\s+altına\s+al", "Tier-1 Klişe: 'derinlemesine inmek / mercek altına almak' (delve into calque)"),
+    # Çekimli biçimler de yakalanır: "derinlemesine incelenmelidir", "mercek altına alınması".
+    # Mastar listesiyle eşlemek Türkçe ek zincirini kaçırıyordu; gövde öneki eşlemesi "incelen-", "incelendi" vb. kapsar.
+    (r"\bderinlemesine\s+(?:bir\s+)?(?:in(?:m|y|il|di|miş|ecek)|incel|irdel|bak|ele\s+al|analiz|deş|tahlil|tetkik)\w*|\bmercek\s+altına\s+al", "Tier-1 Klişe: 'derinlemesine inmek / mercek altına almak' (delve into calque)"),
     (r"\bkritik\s+(?:bir\s+)?(?:rol\s+oyna|öneme\s+sahip)|\bhayati\s+(?:bir\s+)?öneme\s+sahip", "Tier-1 Klişe: 'kritik bir rol oynamak / öneme sahip olmak'"),
-    (r"\bgeniş\s+bir\s+yelpaze|\bzengin\s+bir\s+(?:doku|mozaik)\b", "Tier-1 Klişe: 'geniş bir yelpaze / zengin bir doku-mozaik'"),
+    # "geniş yelpazede" / "zengin dokusuyla" gibi çekimli biçimler de kapsanır.
+    (r"\bgeniş\s+(?:bir\s+)?yelpaze\w*|\bzengin\s+(?:bir\s+)?(?:doku|mozaik)\w*", "Tier-1 Klişe: 'geniş bir yelpaze / zengin bir doku-mozaik'"),
     (r"\bsadece\s+[^,.!?]+?\s+değil,\s*aynı\s+zamanda\b|\byalnızca\s+[^,.!?]+?\s+değil,\s*aynı\s+zamanda\b", "P0 Yapısal: 'sadece X değil, aynı zamanda Y' (negatif paralellik)"),
     (r"\byalnızca\s+[^,.!?]+?\s+olmakla\s+kalmayıp\b|\bsadece\s+[^,.!?]+?\s+göstermekle\s+kalma", "P0 Yapısal: 'yalnızca X olmakla kalmayıp' (not only... but also)"),
     (r"\bgünümüzün\s+hızla\s+değişen\b|\bdijitalleşen\s+çağımızda\b", "P0 Sahneleme: 'günümüzün hızla değişen...' (boş giriş klişesi)"),
