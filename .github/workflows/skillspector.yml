@@ -1,0 +1,37 @@
+name: SkillSpector Security Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skillspector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned NVIDIA/SkillSpector
+        run: |
+          uv tool install --python 3.13 "skillspector @ git+https://github.com/NVIDIA/SkillSpector.git@94770978f4a3d2301cc5aced8063e926f143a0b7"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Scan skill manifests in repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/skillspector"
+          skillspector scan . --no-llm --format json --output "$RUNNER_TEMP/skillspector/root.json" --report "sarif=$RUNNER_TEMP/skillspector/root.sarif"
+      - name: Upload SkillSpector report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillspector-report
+          path: ${{ runner.temp }}/skillspector/
