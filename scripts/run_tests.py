@@ -185,6 +185,26 @@ def test_detector_rules() -> list:
           short["sentence_length_cov"] is None and not short["low_burstiness_warning"] and not short["cov_below_target"],
           f"CoV: {short['sentence_length_cov']}")
 
+    # Tier-1 kalıpları çekimli biçimlerde de yakalanmalı. Mastar listesiyle eşleme ("incelemek" ama
+    # "incelenmelidir" değil) Türkçe ek zinciri yüzünden bu kalıpları tümüyle kaçırıyordu.
+    def tier1_hit(text, needles):
+        return [f for f in analyze_text(text)["findings"] if any(n in f["rule"] for n in needles)]
+
+    inflected = ["Rapor derinlemesine incelenmelidir.",
+                 "Piyasa derinlemesine analiz ediliyor.",
+                 "Süreç derinlemesine bir incelemeye tabi tutuldu.",
+                 "Geniş yelpazede ürün sunuyor.",
+                 "Zengin dokusuyla dikkat çekiyor."]
+    missed = [s for s in inflected if not tier1_hit(s, ("derinlemesine", "yelpaze"))]
+    check("Dedektör: 'derinlemesine' ve 'yelpaze' çekimli biçimlerde de yakalanır", not missed,
+          f"kaçan: {missed or 'yok'}")
+
+    # Aynı genişletmenin yanlış pozitif üretmediği sabitlenir: "derin" ve "geniş bir" tek başına doğaldır.
+    natural = ["Derin bir iz bıraktı.", "Geniş bir kitleye ulaştı.", "İnceleme raporu dün teslim edildi."]
+    flagged = [s for s in natural if tier1_hit(s, ("derinlemesine", "yelpaze"))]
+    check("Dedektör: 'derin' / 'geniş bir' doğal kullanımları bayraklanmaz", not flagged,
+          f"yanlış pozitif: {flagged or 'yok'}")
+
     dirty = fabrication_findings({
         "input_ai": "Birçok ekip bunu yapıyor.",
         "output_human": "Yüzlerce ekip 2027'de bunu yaptı ve kesinti yaşanmadı.",

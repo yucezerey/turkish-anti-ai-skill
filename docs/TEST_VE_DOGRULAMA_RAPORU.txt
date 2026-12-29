@@ -8,7 +8,7 @@ TURKISH-ANTI-AI-SKILL KAPSAMLI TEST VE DOĞRULAMA PAKETİ
   [GEÇTİ] | Progressive Disclosure Referans Dosyaları (references/*.md) Bütünlüğü
            -> 4/4 referans dosyası mevcut ve SKILL.md içinden bağlı
   [GEÇTİ] | Single-Source-of-Truth Senkronizasyonu (dist/ ve skills/ Zero-Drift)
-           -> dist boyutu: 72050 byte | SKILL.md + references/ (4 dosya) skills/ ile birebir: True
+           -> dist boyutu: 72639 byte | SKILL.md + references/ (4 dosya) skills/ ile birebir: True
   [GEÇTİ] | Çoklu Ajan Adaptörleri (Cursor .mdc, Claude plugin.json, AGENTS.md, CLAUDE.md)
            -> Cursor .mdc: True | Claude plugin.json: True | AGENTS.md: True
 
@@ -35,6 +35,10 @@ TURKISH-ANTI-AI-SKILL KAPSAMLI TEST VE DOĞRULAMA PAKETİ
            -> mekanik: 0.35 < hedef: 0.40 | SKILL.md'de ikisi de var: True | evals'te elle yazılmış eşik: 0
   [GEÇTİ] | Dedektör: 3 cümleden kısa metinde CoV uydurulmaz
            -> CoV: None
+  [GEÇTİ] | Dedektör: 'derinlemesine' ve 'yelpaze' çekimli biçimlerde de yakalanır
+           -> kaçan: yok
+  [GEÇTİ] | Dedektör: 'derin' / 'geniş bir' doğal kullanımları bayraklanmaz
+           -> yanlış pozitif: yok
   [GEÇTİ] | Sadakat kilidi: eklenen sayı, miktar sözü ve yasaklı ifade yakalanır
            -> kirli metinde: 2 problem | temiz metinde: 0 problem
 
@@ -62,7 +66,7 @@ TURKISH-ANTI-AI-SKILL KAPSAMLI TEST VE DOĞRULAMA PAKETİ
            -> Cümle Ritmi / Burstiness CoV (Önce -> Sonra): None -> 0.48
            -> Olgusal Sadakat (token korunumu): %100 Korundu
            -> Olgusal Sadakat (ekleme yok): Uygun
-           -> Yakalanan Örnek Sinyaller: 'geniş bir yelpaze', 'potansiyelini ortaya çıkar', 'bir üst seviyeye taşı', 'Bu bağlamda', 'söz konusu', 'ekibimiz tarafından'
+           -> Yakalanan Örnek Sinyaller: 'geniş bir yelpazede', 'potansiyelini ortaya çıkar', 'bir üst seviyeye taşı', 'Bu bağlamda', 'söz konusu', 'ekibimiz tarafından'
   [GEÇTİ] | [TC-04-akademik-resmi] Akademik & Resmî Register (-mAktAdIr Korunur, Tekrarı Azaltılır, TDK Aralık/Ondalık Kuralları)
            -> Kalıp Sinyali (Önce -> Sonra): 9 -> 0
            -> '-mAktAdIr' Yoğunluğu (Önce -> Sonra): 6.76 -> 1.96 / 100 kelime (register hedefi: 0.5-2.5)
@@ -112,5 +116,5 @@ TURKISH-ANTI-AI-SKILL KAPSAMLI TEST VE DOĞRULAMA PAKETİ
            -> Yakalanan Örnek Sinyaller: 'Güncelleme 2.4', 'Sürüm 2.5', 'mutlu perşembeler'
 
 ==============================================================================
-GENEL SONUÇ: 25/25 TEST BAŞARIYLA GEÇTİ (SORUNSUZ)
+GENEL SONUÇ: 27/27 TEST BAŞARIYLA GEÇTİ (SORUNSUZ)
 ==============================================================================
